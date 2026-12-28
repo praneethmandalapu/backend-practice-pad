@@ -1,7 +1,9 @@
 const $ = (id) => document.getElementById(id);
 const base = problems.length;
-problems.push(...interviews);
-let index = Number(localStorage.getItem("current-pad") ?? base),
+// Append to keep older numeric draft and progress keys stable.
+const firstSourced = base + interviews.length;
+problems.push(...interviews, ...sourcedMocks);
+let index = Number(localStorage.getItem("current-pad") ?? firstSourced),
   session = false,
   end = 0,
   events = [],
@@ -89,6 +91,17 @@ function renderStages() {
           " Explain time and space complexity and walk through one edge case.</p>"
       : '<p class="hint">Use Check to pass all unlocked cases and advance.</p>',
   );
+  if (p.source && !testing) {
+    const note = document.createElement("p");
+    note.className = "hint";
+    const link = document.createElement("a");
+    link.textContent = "View source ↗";
+    link.href = p.source;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    note.append(p.note + " The rules and tests are original. ",link);
+    root.append(note);
+  }
   root.scrollTop = 0;
 }
 function select(i) {
@@ -104,7 +117,9 @@ function select(i) {
 $("bank").onclick = () => {
   $("list").replaceChildren();
   for (const [name, group] of [
-    ["Mock interviews", interviews],
+    ["Intern phone screen report", sourcedMocks.slice(0,1)],
+    ["Intern prep guide", sourcedMocks.slice(1)],
+    ["Additional mock interviews", interviews],
     ["Warmups", problems.slice(0, base)],
   ]) {
     $("list").insertAdjacentHTML("beforeend", "<h3>" + name + "</h3>");
@@ -126,7 +141,7 @@ $("bank").onclick = () => {
   $("chooser").showModal();
 };
 $("random").onclick = () =>
-  select(base + Math.floor(Math.random() * interviews.length));
+  select(base + Math.floor(Math.random() * (problems.length-base)));
 $("prompt").onclick = () => {
   testing = false;
   renderStages();
