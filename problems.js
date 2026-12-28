@@ -3,9 +3,7 @@ const problems = [
     "title": "Transaction ledger",
     "difficulty": "Easy",
     "fn": "ledger",
-    "description": "Implement a practical backend utility and build the behavior in stages.",
-    "task": "Return balances by account from transaction dictionaries with id, account, and integer amount. Ignore invalid records (empty id/account or non-integer amount) and repeated IDs after the first valid record. Booleans are not integers for this task.",
-    "example": "Example input: [[{'id': '1', 'account': 'a', 'amount': 5}, {'id': '2', 'account': 'a', 'amount': -2}]]\nExpected: {'a': 3}",
+    "description": "A payment platform receives transaction records and needs a running balance for each account. Amounts are signed integer cents: deposits are positive and withdrawals are negative. Build a small ledger that can be extended as requirements emerge.",
     "milestones": [
       [
         "Balances",
@@ -21,69 +19,163 @@ const problems = [
       ]
     ],
     "starter": "def ledger(transactions):\n    # Your code here\n    pass\n",
-    "tests": [
+    "test_groups": [
       [
-        [
-          {
-            "id": "1",
-            "account": "a",
-            "amount": 5
-          },
-          {
-            "id": "2",
-            "account": "a",
-            "amount": -2
+        {
+          "args": [
+            []
+          ],
+          "expected": {}
+        },
+        {
+          "args": [
+            [
+              {
+                "id": "1",
+                "account": "a",
+                "amount": 5
+              },
+              {
+                "id": "2",
+                "account": "a",
+                "amount": -2
+              }
+            ]
+          ],
+          "expected": {
+            "a": 3
           }
-        ]
+        },
+        {
+          "args": [
+            [
+              {
+                "id": "1",
+                "account": "a",
+                "amount": 0
+              },
+              {
+                "id": "2",
+                "account": "b",
+                "amount": -9
+              },
+              {
+                "id": "3",
+                "account": "a",
+                "amount": 7
+              }
+            ]
+          ],
+          "expected": {
+            "a": 7,
+            "b": -9
+          }
+        }
       ],
       [
-        [
-          {
-            "id": "1",
-            "account": "a",
-            "amount": 5
-          },
-          {
-            "id": "1",
-            "account": "b",
-            "amount": 8
+        {
+          "args": [
+            [
+              {
+                "id": "1",
+                "account": "a",
+                "amount": 5
+              },
+              {
+                "id": "1",
+                "account": "b",
+                "amount": 8
+              },
+              {
+                "id": "2",
+                "account": "b",
+                "amount": 4
+              }
+            ]
+          ],
+          "expected": {
+            "a": 5,
+            "b": 4
           }
-        ]
+        },
+        {
+          "args": [
+            [
+              {
+                "id": "x",
+                "account": "a",
+                "amount": -3
+              },
+              {
+                "id": "x",
+                "account": "a",
+                "amount": -3
+              }
+            ]
+          ],
+          "expected": {
+            "a": -3
+          }
+        }
       ],
       [
-        [
-          {
-            "id": "",
-            "account": "a",
-            "amount": 4
-          },
-          {
-            "id": "2",
-            "account": "a",
-            "amount": 0
+        {
+          "args": [
+            [
+              {
+                "id": "",
+                "account": "a",
+                "amount": 4
+              },
+              {
+                "id": "2",
+                "account": "a",
+                "amount": 0
+              }
+            ]
+          ],
+          "expected": {
+            "a": 0
           }
-        ]
+        },
+        {
+          "args": [
+            [
+              {
+                "id": "x",
+                "account": "a",
+                "amount": true
+              },
+              {
+                "id": "x",
+                "account": "a",
+                "amount": 5
+              },
+              {
+                "id": "y",
+                "account": "",
+                "amount": 8
+              },
+              {
+                "id": "z",
+                "account": "b",
+                "amount": 1.5
+              }
+            ]
+          ],
+          "expected": {
+            "a": 5
+          }
+        }
       ]
     ],
-    "expected": [
-      {
-        "a": 3
-      },
-      {
-        "a": 5
-      },
-      {
-        "a": 0
-      }
-    ]
+    "immutable_args": []
   },
   {
     "title": "Transfer processor",
     "difficulty": "Medium",
     "fn": "transfers",
-    "description": "Implement a practical backend utility and build the behavior in stages.",
-    "task": "Return a new balances dictionary after processing requests with from, to, and amount. Skip missing accounts, self transfers, non-positive or non-integer amounts, and insufficient funds. Booleans are invalid amounts.",
-    "example": "Example input: [{'a': 100, 'b': 0}, [{'from': 'a', 'to': 'b', 'amount': 30}]]\nExpected: {'a': 70, 'b': 30}",
+    "description": "A banking service maintains balances in cents and receives a sequence of transfer requests. Build a processor that applies requests in arrival order and returns a fresh snapshot of balances.",
     "milestones": [
       [
         "Transfers",
@@ -99,67 +191,195 @@ const problems = [
       ]
     ],
     "starter": "def transfers(initial, requests):\n    # Your code here\n    pass\n",
-    "tests": [
+    "test_groups": [
       [
         {
-          "a": 100,
-          "b": 0
-        },
-        [
-          {
-            "from": "a",
-            "to": "b",
-            "amount": 30
+          "args": [
+            {
+              "a": 100,
+              "b": 0
+            },
+            [
+              {
+                "from": "a",
+                "to": "b",
+                "amount": 30
+              }
+            ]
+          ],
+          "expected": {
+            "a": 70,
+            "b": 30
           }
-        ]
+        },
+        {
+          "args": [
+            {
+              "a": 10,
+              "b": 5,
+              "c": 0
+            },
+            [
+              {
+                "from": "a",
+                "to": "b",
+                "amount": 10
+              },
+              {
+                "from": "b",
+                "to": "c",
+                "amount": 12
+              }
+            ]
+          ],
+          "expected": {
+            "a": 0,
+            "b": 3,
+            "c": 12
+          }
+        },
+        {
+          "args": [
+            {
+              "a": 5
+            },
+            []
+          ],
+          "expected": {
+            "a": 5
+          }
+        }
       ],
       [
         {
-          "a": 10,
-          "b": 0
-        },
-        [
-          {
-            "from": "a",
-            "to": "b",
-            "amount": 11
+          "args": [
+            {
+              "a": 10,
+              "b": 0
+            },
+            [
+              {
+                "from": "a",
+                "to": "b",
+                "amount": 11
+              }
+            ]
+          ],
+          "expected": {
+            "a": 10,
+            "b": 0
           }
-        ]
+        },
+        {
+          "args": [
+            {
+              "a": 10,
+              "b": 0
+            },
+            [
+              {
+                "from": "a",
+                "to": "b",
+                "amount": 20
+              },
+              {
+                "from": "a",
+                "to": "b",
+                "amount": 10
+              }
+            ]
+          ],
+          "expected": {
+            "a": 0,
+            "b": 10
+          }
+        }
       ],
       [
         {
-          "a": 10
-        },
-        [
-          {
-            "from": "a",
-            "to": "a",
-            "amount": 3
+          "args": [
+            {
+              "a": 10,
+              "b": 0
+            },
+            [
+              {
+                "from": "a",
+                "to": "a",
+                "amount": 3
+              },
+              {
+                "from": "a",
+                "to": "b",
+                "amount": 0
+              },
+              {
+                "from": "a",
+                "to": "b",
+                "amount": -2
+              },
+              {
+                "from": "a",
+                "to": "b",
+                "amount": true
+              },
+              {
+                "from": "a",
+                "to": "b",
+                "amount": 1.5
+              },
+              {
+                "from": "a",
+                "to": "z",
+                "amount": 3
+              },
+              {
+                "from": "z",
+                "to": "a",
+                "amount": 2
+              }
+            ]
+          ],
+          "expected": {
+            "a": 10,
+            "b": 0
           }
-        ]
+        },
+        {
+          "args": [
+            {
+              "a": 5,
+              "b": 0
+            },
+            [
+              {
+                "from": "a",
+                "to": "b",
+                "amount": 5
+              },
+              {
+                "from": "a",
+                "to": "b",
+                "amount": 1
+              }
+            ]
+          ],
+          "expected": {
+            "a": 0,
+            "b": 5
+          }
+        }
       ]
     ],
-    "expected": [
-      {
-        "a": 70,
-        "b": 30
-      },
-      {
-        "a": 10,
-        "b": 0
-      },
-      {
-        "a": 10
-      }
+    "immutable_args": [
+      0
     ]
   },
   {
     "title": "Webhook delivery queue",
     "difficulty": "Medium",
     "fn": "due_deliveries",
-    "description": "Implement a practical backend utility and build the behavior in stages.",
-    "task": "Return eligible event IDs in input order. Events have id, next_attempt, attempts and delivered. Eligible means next_attempt <= now, attempts < 3 and not delivered. Deduplicate eligible IDs.",
-    "example": "Example input: [[{'id': 'a', 'next_attempt': 2, 'attempts': 0, 'delivered': False}], 2]\nExpected: ['a']",
+    "description": "A service delivers webhooks to external applications. Each event has a scheduled retry time, an attempt count, and a delivery status. Decide which event IDs should be delivered at a given time.",
     "milestones": [
       [
         "Schedule",
@@ -175,70 +395,135 @@ const problems = [
       ]
     ],
     "starter": "def due_deliveries(events, now):\n    # Your code here\n    pass\n",
-    "tests": [
+    "test_groups": [
       [
-        [
-          {
-            "id": "a",
-            "next_attempt": 2,
-            "attempts": 0,
-            "delivered": false
-          }
-        ],
-        2
+        {
+          "args": [
+            [],
+            5
+          ],
+          "expected": []
+        },
+        {
+          "args": [
+            [
+              {
+                "id": "a",
+                "next_attempt": 2,
+                "attempts": 0,
+                "delivered": false
+              },
+              {
+                "id": "b",
+                "next_attempt": 4,
+                "attempts": 0,
+                "delivered": false
+              },
+              {
+                "id": "c",
+                "next_attempt": 5,
+                "attempts": 0,
+                "delivered": false
+              }
+            ],
+            4
+          ],
+          "expected": [
+            "a",
+            "b"
+          ]
+        }
       ],
       [
-        [
-          {
-            "id": "a",
-            "next_attempt": 2,
-            "attempts": 3,
-            "delivered": false
-          }
-        ],
-        2
+        {
+          "args": [
+            [
+              {
+                "id": "a",
+                "next_attempt": 2,
+                "attempts": 3,
+                "delivered": false
+              },
+              {
+                "id": "b",
+                "next_attempt": 1,
+                "attempts": 2,
+                "delivered": true
+              },
+              {
+                "id": "c",
+                "next_attempt": 1,
+                "attempts": 2,
+                "delivered": false
+              }
+            ],
+            2
+          ],
+          "expected": [
+            "c"
+          ]
+        }
       ],
       [
-        [
-          {
-            "id": "a",
-            "next_attempt": 5,
-            "attempts": 0,
-            "delivered": false
-          },
-          {
-            "id": "a",
-            "next_attempt": 1,
-            "attempts": 0,
-            "delivered": false
-          },
-          {
-            "id": "a",
-            "next_attempt": 1,
-            "attempts": 0,
-            "delivered": false
-          }
-        ],
-        2
+        {
+          "args": [
+            [
+              {
+                "id": "a",
+                "next_attempt": 5,
+                "attempts": 0,
+                "delivered": false
+              },
+              {
+                "id": "a",
+                "next_attempt": 1,
+                "attempts": 0,
+                "delivered": false
+              },
+              {
+                "id": "a",
+                "next_attempt": 1,
+                "attempts": 1,
+                "delivered": false
+              }
+            ],
+            2
+          ],
+          "expected": [
+            "a"
+          ]
+        },
+        {
+          "args": [
+            [
+              {
+                "id": "a",
+                "next_attempt": 1,
+                "attempts": 3,
+                "delivered": false
+              },
+              {
+                "id": "a",
+                "next_attempt": 1,
+                "attempts": 0,
+                "delivered": false
+              }
+            ],
+            2
+          ],
+          "expected": [
+            "a"
+          ]
+        }
       ]
     ],
-    "expected": [
-      [
-        "a"
-      ],
-      [],
-      [
-        "a"
-      ]
-    ]
+    "immutable_args": []
   },
   {
     "title": "Account summaries",
     "difficulty": "Easy",
     "fn": "account_totals",
-    "description": "Implement a practical backend utility and build the behavior in stages.",
-    "task": "Given transactions with account and amount, return a dictionary of accounts to dictionaries containing count and total. Include negative and zero amounts.",
-    "example": "Example input: [[]]\nExpected: {}",
+    "description": "A finance dashboard needs per-account transaction summaries. Each transaction has an account and a signed amount in cents. Produce a count and total for each account.",
     "milestones": [
       [
         "Count",
@@ -254,62 +539,135 @@ const problems = [
       ]
     ],
     "starter": "def account_totals(transactions):\n    # Your code here\n    pass\n",
-    "tests": [
+    "test_groups": [
       [
-        []
+        {
+          "args": [
+            []
+          ],
+          "expected": {}
+        },
+        {
+          "args": [
+            [
+              {
+                "account": "a",
+                "amount": 5
+              }
+            ]
+          ],
+          "expected": {
+            "a": {
+              "count": 1,
+              "total": 5
+            }
+          }
+        }
       ],
       [
-        [
-          {
-            "account": "a",
-            "amount": 5
-          },
-          {
-            "account": "a",
-            "amount": -2
+        {
+          "args": [
+            [
+              {
+                "account": "a",
+                "amount": 5
+              },
+              {
+                "account": "a",
+                "amount": -2
+              }
+            ]
+          ],
+          "expected": {
+            "a": {
+              "count": 2,
+              "total": 3
+            }
           }
-        ]
+        },
+        {
+          "args": [
+            [
+              {
+                "account": "a",
+                "amount": -7
+              },
+              {
+                "account": "a",
+                "amount": 7
+              }
+            ]
+          ],
+          "expected": {
+            "a": {
+              "count": 2,
+              "total": 0
+            }
+          }
+        }
       ],
       [
-        [
-          {
-            "account": "a",
-            "amount": 0
-          },
-          {
-            "account": "b",
-            "amount": 3
+        {
+          "args": [
+            [
+              {
+                "account": "a",
+                "amount": 0
+              },
+              {
+                "account": "b",
+                "amount": 3
+              }
+            ]
+          ],
+          "expected": {
+            "a": {
+              "count": 1,
+              "total": 0
+            },
+            "b": {
+              "count": 1,
+              "total": 3
+            }
           }
-        ]
+        },
+        {
+          "args": [
+            [
+              {
+                "account": "b",
+                "amount": -1
+              },
+              {
+                "account": "a",
+                "amount": 2
+              },
+              {
+                "account": "b",
+                "amount": 4
+              }
+            ]
+          ],
+          "expected": {
+            "b": {
+              "count": 2,
+              "total": 3
+            },
+            "a": {
+              "count": 1,
+              "total": 2
+            }
+          }
+        }
       ]
     ],
-    "expected": [
-      {},
-      {
-        "a": {
-          "count": 2,
-          "total": 3
-        }
-      },
-      {
-        "a": {
-          "count": 1,
-          "total": 0
-        },
-        "b": {
-          "count": 1,
-          "total": 3
-        }
-      }
-    ]
+    "immutable_args": []
   },
   {
     "title": "Event deduplication",
     "difficulty": "Easy",
     "fn": "deduplicate",
-    "description": "Implement a practical backend utility and build the behavior in stages.",
-    "task": "Given event dictionaries with id and value, return the first event for each id in original order. Do not mutate the input.",
-    "example": "Example input: [[{'id': 'a', 'value': 1}, {'id': 'b', 'value': 2}]]\nExpected: [{'id': 'a', 'value': 1}, {'id': 'b', 'value': 2}]",
+    "description": "An event ingestion service may receive the same event more than once. Create an ordered list of events suitable for downstream processing, retaining the original event data.",
     "milestones": [
       [
         "Preserve order",
@@ -325,62 +683,121 @@ const problems = [
       ]
     ],
     "starter": "def deduplicate(events):\n    # Your code here\n    pass\n",
-    "tests": [
-      [
-        [
-          {
-            "id": "a",
-            "value": 1
-          },
-          {
-            "id": "b",
-            "value": 2
-          }
-        ]
-      ],
-      [
-        [
-          {
-            "id": "a",
-            "value": 1
-          },
-          {
-            "id": "a",
-            "value": 9
-          }
-        ]
-      ],
-      [
-        []
-      ]
-    ],
-    "expected": [
+    "test_groups": [
       [
         {
-          "id": "a",
-          "value": 1
+          "args": [
+            [
+              {
+                "id": "a",
+                "value": 1
+              },
+              {
+                "id": "b",
+                "value": 2
+              }
+            ]
+          ],
+          "expected": [
+            {
+              "id": "a",
+              "value": 1
+            },
+            {
+              "id": "b",
+              "value": 2
+            }
+          ]
         },
         {
-          "id": "b",
-          "value": 2
+          "args": [
+            [
+              {
+                "id": "x",
+                "value": 0
+              }
+            ]
+          ],
+          "expected": [
+            {
+              "id": "x",
+              "value": 0
+            }
+          ]
         }
       ],
       [
         {
-          "id": "a",
-          "value": 1
+          "args": [
+            [
+              {
+                "id": "a",
+                "value": 1
+              },
+              {
+                "id": "b",
+                "value": 2
+              },
+              {
+                "id": "a",
+                "value": 9
+              }
+            ]
+          ],
+          "expected": [
+            {
+              "id": "a",
+              "value": 1
+            },
+            {
+              "id": "b",
+              "value": 2
+            }
+          ]
+        },
+        {
+          "args": [
+            [
+              {
+                "id": "x",
+                "value": 1
+              },
+              {
+                "id": "x",
+                "value": 2
+              },
+              {
+                "id": "x",
+                "value": 3
+              }
+            ]
+          ],
+          "expected": [
+            {
+              "id": "x",
+              "value": 1
+            }
+          ]
         }
       ],
-      []
+      [
+        {
+          "args": [
+            []
+          ],
+          "expected": []
+        }
+      ]
+    ],
+    "immutable_args": [
+      0
     ]
   },
   {
     "title": "Sliding window limiter",
     "difficulty": "Hard",
     "fn": "rate_limit",
-    "description": "Implement a practical backend utility and build the behavior in stages.",
-    "task": "Given nondecreasing integer timestamps, return a boolean for each request. Accept at most limit accepted requests in the interval (timestamp - window, timestamp]; rejected requests do not count. Assume limit and window are positive.",
-    "example": "Example input: [[1, 2, 3], 2, 10]\nExpected: [True, True, False]",
+    "description": "An API gateway limits how many requests it accepts within a rolling time window. Given requests in arrival order, determine which are allowed without counting rejected requests as accepted traffic.",
     "milestones": [
       [
         "Window",
@@ -396,62 +813,129 @@ const problems = [
       ]
     ],
     "starter": "def rate_limit(timestamps, limit, window):\n    # Your code here\n    pass\n",
-    "tests": [
+    "test_groups": [
       [
-        [
-          1,
-          2,
-          3
-        ],
-        2,
-        10
+        {
+          "args": [
+            [
+              1,
+              2,
+              3
+            ],
+            2,
+            10
+          ],
+          "expected": [
+            true,
+            true,
+            false
+          ]
+        },
+        {
+          "args": [
+            [
+              1,
+              1,
+              1
+            ],
+            2,
+            10
+          ],
+          "expected": [
+            true,
+            true,
+            false
+          ]
+        }
       ],
       [
-        [
-          1,
-          2,
-          11
-        ],
-        2,
-        10
+        {
+          "args": [
+            [
+              1,
+              2,
+              11
+            ],
+            2,
+            10
+          ],
+          "expected": [
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "args": [
+            [
+              1,
+              11,
+              12
+            ],
+            1,
+            10
+          ],
+          "expected": [
+            true,
+            true,
+            false
+          ]
+        }
       ],
       [
-        [
-          1,
-          1,
-          1,
-          2
-        ],
-        1,
-        1
+        {
+          "args": [
+            [
+              1,
+              1,
+              1,
+              2
+            ],
+            1,
+            1
+          ],
+          "expected": [
+            true,
+            false,
+            false,
+            true
+          ]
+        },
+        {
+          "args": [
+            [
+              1,
+              2,
+              3,
+              11
+            ],
+            1,
+            10
+          ],
+          "expected": [
+            true,
+            false,
+            false,
+            true
+          ]
+        },
+        {
+          "args": [
+            [],
+            2,
+            10
+          ],
+          "expected": []
+        }
       ]
     ],
-    "expected": [
-      [
-        true,
-        true,
-        false
-      ],
-      [
-        true,
-        true,
-        true
-      ],
-      [
-        true,
-        false,
-        false,
-        true
-      ]
-    ]
+    "immutable_args": []
   },
   {
     "title": "Balance reconciliation",
     "difficulty": "Medium",
     "fn": "reconcile",
-    "description": "Implement a practical backend utility and build the behavior in stages.",
-    "task": "Given expected and observed account-to-balance dictionaries, return a dictionary of accounts whose balances differ, mapping each to observed minus expected. Treat missing accounts as zero.",
-    "example": "Example input: [{'a': 5}, {'a': 7}]\nExpected: {'a': 2}",
+    "description": "A reconciliation job compares account balances from an internal ledger with balances reported by a bank. Identify discrepancies and report their signed differences in cents.",
     "milestones": [
       [
         "Compare",
@@ -467,48 +951,101 @@ const problems = [
       ]
     ],
     "starter": "def reconcile(expected, observed):\n    # Your code here\n    pass\n",
-    "tests": [
+    "test_groups": [
       [
         {
-          "a": 5
+          "args": [
+            {
+              "a": 5
+            },
+            {
+              "a": 7
+            }
+          ],
+          "expected": {
+            "a": 2
+          }
         },
         {
-          "a": 7
+          "args": [
+            {
+              "a": 5,
+              "b": 3
+            },
+            {
+              "a": 5,
+              "b": 1
+            }
+          ],
+          "expected": {
+            "b": -2
+          }
         }
       ],
       [
         {
-          "a": 5
+          "args": [
+            {
+              "a": 5
+            },
+            {
+              "b": 3
+            }
+          ],
+          "expected": {
+            "b": 3,
+            "a": -5
+          }
         },
         {
-          "b": 3
+          "args": [
+            {},
+            {
+              "a": -2
+            }
+          ],
+          "expected": {
+            "a": -2
+          }
         }
       ],
       [
         {
-          "a": 0
+          "args": [
+            {
+              "a": 0
+            },
+            {}
+          ],
+          "expected": {}
         },
-        {}
+        {
+          "args": [
+            {
+              "a": 3
+            },
+            {
+              "a": 3
+            }
+          ],
+          "expected": {}
+        },
+        {
+          "args": [
+            {},
+            {}
+          ],
+          "expected": {}
+        }
       ]
     ],
-    "expected": [
-      {
-        "a": 2
-      },
-      {
-        "a": -5,
-        "b": 3
-      },
-      {}
-    ]
+    "immutable_args": []
   },
   {
     "title": "Cursor pagination",
     "difficulty": "Medium",
     "fn": "paginate",
-    "description": "Implement a practical backend utility and build the behavior in stages.",
-    "task": "Given items, an integer cursor, and positive size, return a dictionary with items (the slice starting at cursor) and next_cursor (the next index, or None when exhausted). Assume 0 <= cursor <= len(items).",
-    "example": "Example input: [[1, 2, 3], 0, 2]\nExpected: {'items': [1, 2], 'next_cursor': 2}",
+    "description": "An API returns a large list in pages. Implement cursor-based pagination so a client can request a page and determine where to continue.",
     "milestones": [
       [
         "Page",
@@ -524,58 +1061,117 @@ const problems = [
       ]
     ],
     "starter": "def paginate(items, cursor, size):\n    # Your code here\n    pass\n",
-    "tests": [
+    "test_groups": [
       [
-        [
-          1,
-          2,
-          3
-        ],
-        0,
-        2
+        {
+          "args": [
+            [
+              1,
+              2,
+              3
+            ],
+            0,
+            2
+          ],
+          "expected": {
+            "items": [
+              1,
+              2
+            ],
+            "next_cursor": 2
+          }
+        },
+        {
+          "args": [
+            [
+              1,
+              2,
+              3,
+              4
+            ],
+            1,
+            2
+          ],
+          "expected": {
+            "items": [
+              2,
+              3
+            ],
+            "next_cursor": 3
+          }
+        }
       ],
       [
-        [
-          1,
-          2,
-          3
-        ],
-        2,
-        2
+        {
+          "args": [
+            [
+              1,
+              2,
+              3
+            ],
+            2,
+            2
+          ],
+          "expected": {
+            "items": [
+              3
+            ],
+            "next_cursor": null
+          }
+        },
+        {
+          "args": [
+            [
+              1,
+              2
+            ],
+            0,
+            2
+          ],
+          "expected": {
+            "items": [
+              1,
+              2
+            ],
+            "next_cursor": null
+          }
+        }
       ],
       [
-        [],
-        0,
-        5
+        {
+          "args": [
+            [],
+            0,
+            5
+          ],
+          "expected": {
+            "items": [],
+            "next_cursor": null
+          }
+        },
+        {
+          "args": [
+            [
+              1,
+              2
+            ],
+            2,
+            1
+          ],
+          "expected": {
+            "items": [],
+            "next_cursor": null
+          }
+        }
       ]
     ],
-    "expected": [
-      {
-        "items": [
-          1,
-          2
-        ],
-        "next_cursor": 2
-      },
-      {
-        "items": [
-          3
-        ],
-        "next_cursor": null
-      },
-      {
-        "items": [],
-        "next_cursor": null
-      }
-    ]
+    "immutable_args": []
   },
   {
     "title": "Exponential retry delays",
     "difficulty": "Medium",
     "fn": "retry_schedule",
-    "description": "Implement a practical backend utility and build the behavior in stages.",
-    "task": "Given a nonnegative integer attempts, positive base and cap, return a list of delays for attempt indices 0 through attempts-1. Delay i is min(base * 2**i, cap).",
-    "example": "Example input: [3, 2, 100]\nExpected: [2, 4, 8]",
+    "description": "A delivery service retries failed requests with exponential backoff. Calculate the sequence of retry delays so the service can schedule future attempts.",
     "milestones": [
       [
         "First delay",
@@ -591,45 +1187,89 @@ const problems = [
       ]
     ],
     "starter": "def retry_schedule(attempts, base, cap):\n    # Your code here\n    pass\n",
-    "tests": [
+    "test_groups": [
       [
-        3,
-        2,
-        100
+        {
+          "args": [
+            3,
+            2,
+            100
+          ],
+          "expected": [
+            2,
+            4,
+            8
+          ]
+        },
+        {
+          "args": [
+            1,
+            5,
+            100
+          ],
+          "expected": [
+            5
+          ]
+        }
       ],
       [
-        4,
-        3,
-        10
+        {
+          "args": [
+            4,
+            3,
+            10
+          ],
+          "expected": [
+            3,
+            6,
+            10,
+            10
+          ]
+        },
+        {
+          "args": [
+            2,
+            8,
+            3
+          ],
+          "expected": [
+            3,
+            3
+          ]
+        }
       ],
       [
-        0,
-        2,
-        8
+        {
+          "args": [
+            0,
+            2,
+            8
+          ],
+          "expected": []
+        },
+        {
+          "args": [
+            5,
+            1,
+            1
+          ],
+          "expected": [
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
       ]
     ],
-    "expected": [
-      [
-        2,
-        4,
-        8
-      ],
-      [
-        3,
-        6,
-        10,
-        10
-      ],
-      []
-    ]
+    "immutable_args": []
   },
   {
     "title": "Merge time intervals",
     "difficulty": "Hard",
     "fn": "merge_intervals",
-    "description": "Implement a practical backend utility and build the behavior in stages.",
-    "task": "Given a list of [start, end] integer intervals, return sorted merged intervals. Merge overlapping intervals and intervals that touch. Do not mutate input.",
-    "example": "Example input: [[[5, 7], [1, 3], [2, 4]]]\nExpected: [[1, 4], [5, 7]]",
+    "description": "A scheduling service receives time intervals in arbitrary order. Combine intervals that overlap so downstream systems can process a compact schedule.",
     "milestones": [
       [
         "Sort",
@@ -645,61 +1285,118 @@ const problems = [
       ]
     ],
     "starter": "def merge_intervals(intervals):\n    # Your code here\n    pass\n",
-    "tests": [
+    "test_groups": [
       [
-        [
-          [
-            5,
-            7
+        {
+          "args": [
+            [
+              [
+                5,
+                7
+              ],
+              [
+                1,
+                3
+              ],
+              [
+                2,
+                4
+              ]
+            ]
           ],
-          [
-            1,
-            3
-          ],
-          [
-            2,
-            4
+          "expected": [
+            [
+              1,
+              4
+            ],
+            [
+              5,
+              7
+            ]
           ]
-        ]
+        }
       ],
       [
-        [
-          [
-            1,
-            2
+        {
+          "args": [
+            [
+              [
+                1,
+                2
+              ],
+              [
+                2,
+                5
+              ],
+              [
+                3,
+                4
+              ]
+            ]
           ],
-          [
-            2,
-            5
-          ],
-          [
-            3,
-            4
+          "expected": [
+            [
+              1,
+              5
+            ]
           ]
-        ]
+        },
+        {
+          "args": [
+            [
+              [
+                1,
+                10
+              ],
+              [
+                3,
+                4
+              ],
+              [
+                20,
+                21
+              ]
+            ]
+          ],
+          "expected": [
+            [
+              1,
+              10
+            ],
+            [
+              20,
+              21
+            ]
+          ]
+        }
       ],
       [
-        []
+        {
+          "args": [
+            []
+          ],
+          "expected": []
+        },
+        {
+          "args": [
+            [
+              [
+                4,
+                4
+              ]
+            ]
+          ],
+          "expected": [
+            [
+              4,
+              4
+            ]
+          ]
+        }
       ]
     ],
-    "expected": [
-      [
-        [
-          1,
-          4
-        ],
-        [
-          5,
-          7
-        ]
-      ],
-      [
-        [
-          1,
-          5
-        ]
-      ],
-      []
+    "immutable_args": [
+      0
     ]
   }
 ];

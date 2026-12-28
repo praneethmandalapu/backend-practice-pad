@@ -18,10 +18,17 @@ try:
         fn = namespace.get(payload['fn'])
         if not callable(fn):
             raise ValueError('Expected function ' + payload['fn'])
-        for args, expected in zip(payload['tests'], payload['expected']):
+        for case in payload['cases']:
             try:
-                actual = fn(*copy.deepcopy(args))
-                results.append({'pass': actual == expected, 'actual': repr(actual), 'expected': repr(expected)})
+                args = copy.deepcopy(case['args'])
+                before = copy.deepcopy(args)
+                expected = case['expected']
+                actual = fn(*args)
+                mutated = any(args[i] != before[i] for i in payload['immutable_args'])
+                if mutated:
+                    results.append({'pass': False, 'error': 'An input that must remain unchanged was modified.'})
+                else:
+                    results.append({'pass': actual == expected, 'actual': repr(actual), 'expected': repr(expected)})
             except Exception:
                 results.append({'pass': False, 'error': traceback.format_exc()})
     answer = {'results': results, 'logs': output.getvalue()}
