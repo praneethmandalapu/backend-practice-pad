@@ -1,1 +1,129 @@
-<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Practicepad — Backend interview</title><link rel="stylesheet" href="vendor/codemirror/lib/codemirror.css"><link rel="stylesheet" href="vendor/codemirror/addon/dialog/dialog.css"><link rel="stylesheet" href="style.css"></head><body><header><div class="brand"><b class="logo">⌘</b> practice<span>pad</span><em></em><small>INTERVIEW WORKSPACE</small></div><div class="headright"><label id="session-status">● &nbsp; SESSION NOT STARTED</label><button id="fullscreen" title="Enter fullscreen for practice">⛶ Fullscreen</button><button id="start">Start session</button><strong id="clock">60:00</strong></div></header><main><aside><p class="overline">YOUR WORKSPACE</p><h3>Backend interview <span>⌄</span></h3><p class="sub">SOFTWARE ENGINEERING INTERN</p><p class="overline navtitle">PRACTICE</p><div class="active">▤ &nbsp; Problem bank <span>10</span></div><div id="list"></div><div class="monitor"><b>◉ &nbsp; Integrity monitor <span id="monitor-state">OFF</span></b><p id="summary">Start a session to track focus events.</p><button id="log">View activity log &nbsp; ↗</button></div></aside><section class="work"><div id="notice" role="status" class="notice hidden"></div><div class="bar"><div><span>Practice bank</span> &nbsp; / &nbsp; <b id="crumb"></b></div><div class="saved">● &nbsp; Saved locally &nbsp; │ &nbsp; <button id="reset">↻ Reset code</button></div></div><div class="panels"><article><div class="question"><div class="tags">BACKEND ENGINEERING <span>MULTI-STAGE</span></div><div class="titleline"><div><p class="overline">PRACTICE PROBLEM <span id="number"></span></p><h1 id="title"></h1></div><div class="level">◇ &nbsp; Intermediate</div></div><p class="intro" id="description"></p><hr><h4>▣ &nbsp; Your task</h4><div id="task"></div><hr><h4>▤ &nbsp; Milestones <small>BUILD IN ORDER</small></h4><div id="milestones"></div><div class="tip">✳ <div><b>Think out loud</b><p>Explain your assumptions, walk through an example, and test edge cases as you go.</p></div></div><div class="research"><b>About this exercise</b><p>Original practice problem inspired by public candidate reports, not a verified Plaid interview question. <a href="https://fastprep.vercel.app/experience/plaid-interviews-november-2026-2j8j7q8e9s" target="_blank" rel="noreferrer">Read the report ↗</a></p></div></div></article><section class="code"><div class="codebar"><div class="file"><b>PY</b> &nbsp; solution.py &nbsp; <span>●</span></div><div>Python 3 &nbsp;&nbsp;&nbsp; <button id="run">▶ &nbsp; Run <span class="run-shortcut">⌘ / Ctrl + Enter</span></button></div></div><div class="editor"><textarea id="editor" spellcheck="false" aria-label="Python code editor"></textarea></div><div class="console-resizer" id="console-resizer" role="separator" aria-label="Resize output panel" aria-orientation="horizontal" tabindex="0"></div><div class="console" id="console"><div class="consolehead"><b>TERMINAL</b><span id="result">OUTPUT</span><button id="clear">Clear</button></div><pre id="output">Run your code to see the results here.</pre></div><footer><span>Python 3 &nbsp; · &nbsp; Spaces: 4 &nbsp; · &nbsp; UTF-8</span><span id="cursor-status">Ln 1, Col 1</span></footer></section></div></section></main><div class="modal hidden" id="modal"><div><button id="close">×</button><h2 id="modalTitle"></h2><div id="modalBody"></div></div></div><script src="vendor/codemirror/lib/codemirror.js"></script><script src="vendor/codemirror/mode/python/python.js"></script><script src="vendor/codemirror/addon/edit/matchbrackets.js"></script><script src="vendor/codemirror/addon/edit/closebrackets.js"></script><script src="vendor/codemirror/addon/search/searchcursor.js"></script><script src="vendor/codemirror/addon/search/search.js"></script><script src="vendor/codemirror/addon/dialog/dialog.js"></script><script src="vendor/codemirror/addon/selection/active-line.js"></script><script src="problems.js"></script><script src="app.js"></script></body></html>
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Practicepad — Backend interview</title>
+    <link rel="stylesheet" href="vendor/codemirror/lib/codemirror.css" />
+    <link rel="stylesheet" href="vendor/codemirror/addon/dialog/dialog.css" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <strong class="brand"
+        ><svg
+          width="28"
+          height="28"
+          viewBox="0 0 28 28"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="3"
+        >
+          <path d="M10 6 2 14l8 8M18 6l8 8-8 8M16 3l-4 22" /></svg
+        >Practicepad</strong
+      ><button id="bank">Problem bank ⌄</button
+      ><span class="context">Plaid / SWE Intern · Round 1</span>
+      <div class="spacer"></div>
+      <button id="log"></button><span id="session-status" hidden></span
+      ><span id="summary" hidden></span><span id="monitor-state" hidden></span
+      ><strong id="clock">60:00</strong><button id="start">Start session</button
+      ><button
+        id="fullscreen"
+        title="Toggle fullscreen"
+        aria-label="Toggle fullscreen"
+      >
+        ⛶
+      </button>
+    </header>
+    <div id="notice" role="status" class="hidden"></div>
+    <main>
+      <section class="code">
+        <div class="bar">
+          <button id="run">▶　Run</button><button id="check">✓　Check</button
+          ><button id="stop" hidden>Stop</button>
+          <div class="spacer"></div>
+          <button id="settings" title="Editor preferences">Settings</button
+          ><button id="reset">Reset</button>
+        </div>
+        <div class="tab">
+          <b>PY</b> solution.py <span class="spacer"></span
+          ><span id="saved">Saved locally</span>
+        </div>
+        <div class="editor">
+          <textarea id="editor" aria-label="Python editor"></textarea>
+        </div>
+        <div
+          id="console-resizer"
+          tabindex="0"
+          role="separator"
+          aria-label="Resize output"
+          aria-orientation="horizontal"
+        ></div>
+        <div id="console">
+          <div class="bar">
+            <strong>Output</strong><span id="result" role="status"></span>
+            <div class="spacer"></div>
+            <button id="clear">Clear</button>
+          </div>
+          <pre id="output"></pre>
+        </div>
+        <footer>
+          Python 3 <span class="spacer"></span> Spaces 4　
+          <span id="cursor-status">Ln 1, Col 1</span>
+        </footer>
+      </section>
+      <article>
+        <nav>
+          <button id="prompt">Instructions</button
+          ><button id="examples">Test cases</button><span class="spacer"></span
+          ><span id="progress"></span>
+        </nav>
+        <div id="content"></div>
+      </article>
+    </main>
+    <dialog id="chooser">
+      <button class="close">×</button>
+      <h2>Problem bank</h2>
+      <button id="random">Random mock</button>
+      <div id="list"></div>
+      <p>
+        Original exercises based on the
+        <a
+          href="https://fastprep.vercel.app/experience/plaid-interviews-november-2026-2j8j7q8e9s"
+          target="_blank"
+          rel="noopener"
+          >reported intern format</a
+        >. Plaid’s actual questions are unverified.
+      </p>
+    </dialog>
+    <dialog id="prefs">
+      <button class="close">×</button>
+      <h2>Editor settings</h2>
+      <label>Font size <input type="range" min="12" max="22" id="font" /></label
+      ><label><input id="wrap" type="checkbox" /> Wrap long lines</label>
+      <p>
+        Ctrl or ⌘ + Enter　 Run Python<br />Ctrl or ⌘ + Shift + Enter　 Check
+        milestones<br />Ctrl or ⌘ + F　 Find<br />Tab / Shift + Tab　 Indent /
+        outdent
+      </p>
+    </dialog>
+    <div class="modal hidden" id="modal">
+      <div>
+        <button id="close" class="close">×</button>
+        <h2 id="modalTitle"></h2>
+        <div id="modalBody"></div>
+      </div>
+    </div>
+    <script src="interviews.js"></script>
+    <script src="vendor/codemirror/lib/codemirror.js"></script>
+    <script src="vendor/codemirror/mode/python/python.js"></script>
+    <script src="vendor/codemirror/addon/edit/matchbrackets.js"></script>
+    <script src="vendor/codemirror/addon/edit/closebrackets.js"></script>
+    <script src="vendor/codemirror/addon/search/searchcursor.js"></script>
+    <script src="vendor/codemirror/addon/search/search.js"></script>
+    <script src="vendor/codemirror/addon/dialog/dialog.js"></script>
+    <script src="vendor/codemirror/addon/selection/active-line.js"></script>
+    <script src="problems.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
