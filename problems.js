@@ -9,15 +9,15 @@ const problems = [
     "milestones": [
       [
         "Balances",
-        "Sum amounts by account."
+        "Implement ledger(transactions). Each record has id, account, and integer amount in cents. Return a dictionary of totals per account. Assume all records are valid and IDs unique."
       ],
       [
         "Idempotency",
-        "Ignore repeated IDs."
+        "Ignore later transactions with an ID already seen."
       ],
       [
         "Validation",
-        "Skip invalid records before deduplication."
+        "Skip records with an empty id or account, or an amount that is not an integer. Treat booleans as invalid. Validate before deduplicating."
       ]
     ],
     "starter": "def ledger(transactions):\n    # Your code here\n    pass\n",
@@ -87,15 +87,15 @@ const problems = [
     "milestones": [
       [
         "Transfers",
-        "Apply valid transfers in order."
+        "Implement transfers(initial, requests). initial maps accounts to balances. Each request has from, to, and a positive integer amount. Return new balances after applying requests in order; do not mutate initial. Assume both accounts exist, differ, and have enough funds."
       ],
       [
         "Insufficient funds",
-        "Skip transfers without sufficient funds."
+        "Skip requests when the sender has insufficient funds."
       ],
       [
         "Validation",
-        "Skip invalid requests without mutating initial."
+        "Also skip requests with missing accounts, the same sender and recipient, or a non-positive, non-integer, or boolean amount."
       ]
     ],
     "starter": "def transfers(initial, requests):\n    # Your code here\n    pass\n",
@@ -163,15 +163,15 @@ const problems = [
     "milestones": [
       [
         "Schedule",
-        "Select due events."
+        "Implement due_deliveries(events, now). Events contain id, next_attempt, attempts, and delivered. Return IDs whose next_attempt is at or before now, in input order. Assume all events are undelivered, under the attempt limit, and have unique IDs."
       ],
       [
         "Delivery state",
-        "Exclude delivered or exhausted events."
+        "Exclude delivered events and events with at least 3 attempts."
       ],
       [
         "Deduplicate",
-        "Return each eligible ID once."
+        "Return each eligible ID once. An ineligible earlier event does not suppress a later eligible one."
       ]
     ],
     "starter": "def due_deliveries(events, now):\n    # Your code here\n    pass\n",
@@ -242,15 +242,15 @@ const problems = [
     "milestones": [
       [
         "Count",
-        "Count records per account."
+        "Implement account_totals(transactions). Each transaction contains account and amount. Return a dictionary mapping each account to a dictionary with count and total. Handle empty input."
       ],
       [
         "Sum",
-        "Sum amounts per account."
+        "Aggregate count and total over multiple records for the same account; amounts can be negative."
       ],
       [
         "Multiple accounts",
-        "Keep accounts separate."
+        "Handle multiple accounts independently, including zero amounts."
       ]
     ],
     "starter": "def account_totals(transactions):\n    # Your code here\n    pass\n",
@@ -313,15 +313,15 @@ const problems = [
     "milestones": [
       [
         "Preserve order",
-        "Return events in arrival order."
+        "Implement deduplicate(events). Each event has id and value. Return events in their original order without mutating input. Assume IDs are unique."
       ],
       [
         "Deduplicate",
-        "Keep the first event for each id."
+        "For repeated IDs keep only the first event."
       ],
       [
         "Empty input",
-        "Handle an empty list."
+        "Handle empty input."
       ]
     ],
     "starter": "def deduplicate(events):\n    # Your code here\n    pass\n",
@@ -384,15 +384,15 @@ const problems = [
     "milestones": [
       [
         "Window",
-        "Expire requests at or before the left boundary."
+        "Implement rate_limit(timestamps, limit, window). Timestamps are nondecreasing integers and limit and window are positive. Return a boolean for each request, accepting at most limit requests within (timestamp - window, timestamp]."
       ],
       [
         "Limit",
-        "Accept only when capacity remains."
+        "Expire accepted requests at or before the left boundary before processing the next timestamp."
       ],
       [
         "Rejected requests",
-        "Do not count rejected requests."
+        "Rejected requests do not count against future windows; handle repeated timestamps."
       ]
     ],
     "starter": "def rate_limit(timestamps, limit, window):\n    # Your code here\n    pass\n",
@@ -455,15 +455,15 @@ const problems = [
     "milestones": [
       [
         "Compare",
-        "Calculate differences for shared accounts."
+        "Implement reconcile(expected, observed). Each argument maps account names to balances. Return a dictionary of nonzero differences, calculated as observed minus expected, for accounts present in both."
       ],
       [
         "Missing accounts",
-        "Treat missing balances as zero."
+        "Include accounts appearing in only one dictionary, treating a missing balance as zero."
       ],
       [
         "Filter",
-        "Omit zero differences."
+        "Omit all zero differences, including accounts present in only one input with a zero balance."
       ]
     ],
     "starter": "def reconcile(expected, observed):\n    # Your code here\n    pass\n",
@@ -512,15 +512,15 @@ const problems = [
     "milestones": [
       [
         "Page",
-        "Return at most size items."
+        "Implement paginate(items, cursor, size). cursor is a starting index and size is positive. Return a dictionary with items containing the slice and next_cursor containing the next index if more items remain, otherwise None. Assume cursor is in range."
       ],
       [
         "Cursor",
-        "Return the next index if more remain."
+        "Return a shorter final page and None as next_cursor when the end is reached."
       ],
       [
         "End",
-        "Return None at the end."
+        "Handle empty input."
       ]
     ],
     "starter": "def paginate(items, cursor, size):\n    # Your code here\n    pass\n",
@@ -579,15 +579,15 @@ const problems = [
     "milestones": [
       [
         "First delay",
-        "Start at base."
+        "Implement retry_schedule(attempts, base, cap). attempts is nonnegative; base and cap are positive. Return delays for attempts indexed from zero. Each delay doubles from base, up to cap."
       ],
       [
         "Backoff",
-        "Double each successive delay."
+        "Apply the cap to every delay that exceeds it."
       ],
       [
         "Cap",
-        "Never exceed cap; zero attempts gives an empty list."
+        "Return an empty list for zero attempts."
       ]
     ],
     "starter": "def retry_schedule(attempts, base, cap):\n    # Your code here\n    pass\n",
@@ -633,15 +633,15 @@ const problems = [
     "milestones": [
       [
         "Sort",
-        "Process intervals in start order."
+        "Implement merge_intervals(intervals). Each interval is [start, end]. Return intervals sorted by start, merging overlaps. Do not mutate input."
       ],
       [
         "Merge",
-        "Combine overlapping or touching intervals."
+        "Also merge intervals that touch, and handle intervals contained within others."
       ],
       [
         "Edge cases",
-        "Handle empty and nested intervals."
+        "Return an empty list for empty input."
       ]
     ],
     "starter": "def merge_intervals(intervals):\n    # Your code here\n    pass\n",
